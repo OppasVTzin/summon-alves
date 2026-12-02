@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0c0c0d">
+    <meta name="description" content="Entre no arquivo de Alves: um aventureiro à procura de uma boa partida.">
+    <title>Alves — Character Archive</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="character.config.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="icon-sword" viewBox="0 0 24 24"><path d="m14.5 3.5 6-2-2 6L8 18l-3-3L14.5 3.5ZM4 16l4 4m-6 2 4-6"/></symbol>
+      <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="icon-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01"/></symbol>
+      <symbol id="icon-scroll" viewBox="0 0 24 24"><path d="M8 4h12v17H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h14M8 4v14a3 3 0 0 0 3 3M11 8h5m-5 4h5"/></symbol>
+      <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+      <symbol id="icon-spark" viewBox="0 0 24 24"><path d="M12 2 9.5 9.5 2 12l7.5 2.5L12 22l2.5-7.5L22 12l-7.5-2.5L12 2Z"/></symbol>
+    </svg>
+
+    <div class="page-grain" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="wordmark" href="#character" data-nav="character" aria-label="Alves, início">
+        <span class="wordmark-mark">A</span>
+        <span>THE PLAYER ARCHIVE<small>FIELD RECORD · 001</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <button class="nav-link is-active" data-nav="character" aria-current="page"><span>01</span> Personagem</button>
+        <button class="nav-link" data-nav="status"><span>02</span> Ficha</button>
+        <button class="nav-link" data-nav="inventory"><span>03</span> Inventário</button>
+        <button class="nav-link" data-nav="quests"><span>04</span> Missões</button>
+      </nav>
+      <button class="summon-link" data-nav="contact"><span class="status-dot"></span> Convocar jogador</button>
+    </header>
+
+    <main>
+      <section class="view hero-view is-visible" id="character" data-view="character" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> CHARACTER SELECT <span class="eyebrow-index">01 / 04</span></div>
+          <h1 id="hero-title">THE PLAYER<br>HAS <em>ARRIVED</em></h1>
+          <p class="hero-intro">Nem toda aventura começa com uma missão. Algumas começam com um simples convite para jogar.</p>
+          <div class="hero-character">
+            <span class="ornament-rule"></span>
+            <div class="character-name-row">
+              <span class="name-initial">A</span>
+              <div><h2 data-config="name">ALVES</h2><p data-config="class">Gamer / Adventurer</p></div>
+              <span class="level-mark">PLAYER<br><b>001</b></span>
+            </div>
+          </div>
+          <button class="primary-button" data-nav="status"><span class="button-icon"><svg><use href="#icon-sword"></use></svg></span> INSPECIONAR PERSONAGEM <svg class="button-arrow"><use href="#icon-arrow"></use></svg></button>
+          <p class="hero-footnote"><svg><use href="#icon-spark"></use></svg> UM LUGAR À MESA AINDA ESTÁ LIVRE</p>
+        </div>
+
+        <div class="portrait-stage" aria-label="Ilustração de um cavaleiro em armadura">
+          <div class="portrait-coordinate">Nº 001 <span>·</span> THE WAYFARER</div>
+          <div class="portrait-frame">
+            <div class="portrait-halo"></div>
+            <svg class="knight-art" viewBox="0 0 520 640" role="img" aria-label="Silhueta de um aventureiro medieval">
+              <defs>
+                <linearGradient id="armor" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#b0ada4"/><stop offset=".38" stop-color="#64635f"/><stop offset="1" stop-color="#252526"/></linearGradient>
+                <linearGradient id="cloak" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#343435"/><stop offset="1" stop-color="#111112"/></linearGradient>
+                <linearGradient id="blade" x1="0" x2="1"><stop stop-color="#e1ded5"/><stop offset="1" stop-color="#686763"/></linearGradient>
+              </defs>
+              <path class="art-cape" d="M163 295 88 365l-47 222h438l-49-221-73-69-98 31z" fill="url(#cloak)"/>
+              <path d="m163 296 96 40 95-40-18 152-77 49-79-50z" fill="url(#armor)" stroke="#c3c0b7" stroke-opacity=".42" stroke-width="2"/>
+              <path d="m171 299 88 38-41 77-46-22zm176 0-88 38 41 77 46-22z" fill="#484846" stroke="#bab7ad" stroke-opacity=".56" stroke-width="2"/>
+              <path d="m218 416 41 22 43-22 8 107-52 40-53-40z" fill="#343435" stroke="#aaa79e" stroke-opacity=".52" stroke-width="2"/>
+              <path d="m209 280 51-45 54 45-12 75-42 28-43-28z" fill="url(#armor)" stroke="#c8c4ba" stroke-opacity=".55" stroke-width="2"/>
+              <path d="m206 282 54-91 59 92-20 18h-76z" fill="#77766f" stroke="#dedbd1" stroke-opacity=".7" stroke-width="2"/>
+              <path d="m216 280 44-60 44 61-20 12h-48z" fill="#141415"/>
+              <path d="m229 277 31-37 33 37-33-8z" fill="#b9b5a9"/>
+              <path d="M229 299h60l-10 34-20 15-22-15z" fill="#202021" stroke="#aaa79e" stroke-opacity=".62" stroke-width="2"/>
+              <path d="m235 298 24 12 25-12" fill="none" stroke="#aaa79e" stroke-opacity=".55" stroke-width="2"/>
+              <path d="m134 332 53-21 25 43-44 56-46-25zm250 0-53-21-25 43 44 56 46-25z" fill="url(#armor)" stroke="#aaa79e" stroke-opacity=".58" stroke-width="2"/>
+              <path d="m107 388 64 19-17 108-75-13zm306 0-64 19 17 108 75-13z" fill="#484846" stroke="#c3c0b7" stroke-opacity=".5" stroke-width="2"/>
+              <path d="m228 452 31 16 32-16-9 62-22 21-24-20z" fill="#9b988e" opacity=".6"/>
+              <path d="M385 226 461 23l10 4-54 210 22 12-9 10-19-12-14 21-11-7 14-21-18-11 5-12z" fill="url(#blade)" stroke="#d7d4cb" stroke-opacity=".6"/>
+              <path d="m383 245 51 31-9 15-51-31zm-16 19 22 13-27 53-20-12z" fill="#807e77"/>
+              <path d="m113 583 8-30h278l9 30" fill="none" stroke="#cbc7bd" stroke-opacity=".37" stroke-width="2"/>
+            </svg>
+            <div class="portrait-vignette"></div>
+            <div class="portrait-caption"><span>AN UNWRITTEN STORY</span><span>✦</span><span>READY TO BEGIN</span></div>
+          </div>
+          <span class="corner-note">✦ &nbsp; NO DESTINY REQUIRED</span>
+        </div>
+        <div class="hero-bottom"><span>ASHEN RECORDS &nbsp; / &nbsp; EST. TODAY</span><span>SCROLL TO EXPLORE <b>↓</b></span><span>NO. 001 — THE PLAYER</span></div>
+      </section>
+
+      <section class="view content-view" id="status" data-view="status" aria-labelledby="status-title" hidden>
+        <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> CHARACTER STATUS <span class="eyebrow-index">02 / 04</span></div><h1 id="status-title">The <em>Character</em> Record</h1></div><span class="heading-sigil"><svg><use href="#icon-shield"></use></svg></span></div>
+        <div class="status-layout">
+          <div class="status-portrait"><div class="status-seal"><svg><use href="#icon-shield"></use></svg></div><span>PLAYER FILE · 001</span><strong data-config="name">ALVES</strong><small>NO BACKSTORY ASSUMED</small></div>
+          <div class="status-sheet" id="status-list"></div>
+        </div>
+        <p class="page-note">A ficha permanece em aberto. Só fatos fornecidos pelo jogador entram neste registro.</p>
+      </section>
+
+      <section class="view content-view" id="inventory" data-view="inventory" aria-labelledby="inventory-title" hidden>
+        <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> FIELD INVENTORY <span class="eyebrow-index">03 / 04</span></div><h1 id="inventory-title">Choose Your <em>Interest</em></h1><p class="section-intro">Selecione um objeto para revelar uma possibilidade de conversa.</p></div><span class="heading-sigil"><svg><use href="#icon-dice"></use></svg></span></div>
+        <div class="inventory-layout">
+          <div class="inventory-groups" id="inventory-groups"></div>
+          <aside class="item-inspect" aria-live="polite">
+            <div class="inspect-top"><span>ITEM INSPECTION</span><span id="item-index">— / —</span></div>
+            <div class="inspect-art" id="item-art"><svg><use href="#icon-scroll"></use></svg></div>
+            <p class="eyebrow inspect-category" id="item-category">SELECIONE UM OBJETO</p>
+            <h2 id="item-title">Uma nova aventura</h2>
+            <p class="inspect-description" id="item-description">Cada item é um convite para conversar — não uma afirmação sobre as preferências de Alves.</p>
+            <div class="inspect-footer"><span>✦ &nbsp; POSSIBILIDADE, NÃO PRESSUPOSIÇÃO</span></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view content-view" id="quests" data-view="quests" aria-labelledby="quests-title" hidden>
+        <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> QUEST LOG <span class="eyebrow-index">04 / 04</span></div><h1 id="quests-title">Open <em>Quests</em></h1><p class="section-intro">Escolha uma missão para abrir uma conversa no seu próprio ritmo.</p></div><span class="heading-sigil"><svg><use href="#icon-scroll"></use></svg></span></div>
+        <div class="quest-list">
+          <button class="quest-card" data-quest="Find a Party"><span class="quest-icon"><svg><use href="#icon-dice"></use></svg></span><span class="quest-number">01</span><span class="quest-copy"><strong>Find a Party</strong><small>Procurando alguém para jogar?</small></span><svg class="quest-arrow"><use href="#icon-arrow"></use></svg></button>
+          <button class="quest-card" data-quest="New Campaign"><span class="quest-icon"><svg><use href="#icon-scroll"></use></svg></span><span class="quest-number">02</span><span class="quest-copy"><strong>New Campaign</strong><small>Quer montar uma campanha de RPG?</small></span><svg class="quest-arrow"><use href="#icon-arrow"></use></svg></button>
+          <button class="quest-card" data-quest="Social Encounter"><span class="quest-icon"><svg><use href="#icon-shield"></use></svg></span><span class="quest-number">03</span><span class="quest-copy"><strong>Social Encounter</strong><small>Quer conversar?</small></span><svg class="quest-arrow"><use href="#icon-arrow"></use></svg></button>
+          <button class="quest-card" data-quest="Co-op Adventure"><span class="quest-icon"><svg><use href="#icon-sword"></use></svg></span><span class="quest-number">04</span><span class="quest-copy"><strong>Co-op Adventure</strong><small>Procurando um parceiro de aventura?</small></span><svg class="quest-arrow"><use href="#icon-arrow"></use></svg></button>
+        </div>
+        <div class="quest-footer"><svg><use href="#icon-spark"></use></svg> ACCEPTING A QUEST DOES NOT BIND YOUR FATE</div>
+      </section>
+
+      <section class="view content-view" id="contact" data-view="contact" aria-labelledby="contact-title" hidden>
+        <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> SUMMON PLAYER <span class="eyebrow-index">COMMS / 01</span></div><h1 id="contact-title">Send a <em>Signal</em></h1><p class="section-intro">Prepare sua mensagem aqui. O envio acontece somente dentro do Discord.</p></div><span class="heading-sigil"><svg><use href="#icon-sword"></use></svg></span></div>
+        <div class="contact-layout">
+          <div class="contact-seal"><div class="seal-ring"><span>A</span><i>✦</i></div><p>PLAYER · 001</p><strong data-config="name">ALVES</strong><div class="seal-divider">✦</div><span class="discord-handle" data-config="discord">licaao_51067</span><small>DISCORD HANDLE</small></div>
+          <form class="message-form" id="message-form">
+            <label for="contact-reason">01 <span>Motivo do contato</span></label>
+            <select id="contact-reason" name="reason">
+              <option value="Find a Party">Find a Party — procurar alguém para jogar</option>
+              <option value="New Campaign">New Campaign — montar uma campanha de RPG</option>
+              <option value="Social Encounter">Social Encounter — conversar</option>
+              <option value="Co-op Adventure">Co-op Adventure — buscar parceria de aventura</option>
+              <option value="Outro assunto">Outro assunto</option>
+            </select>
+            <label for="message-input">02 <span>Sua mensagem</span></label>
+            <textarea id="message-input" name="message" rows="4" placeholder="Escreva aqui o que gostaria de dizer..." maxlength="1000"></textarea>
+            <div class="message-preview"><div class="preview-label">PREVIEW · MENSAGEM PREPARADA</div><p id="message-preview"></p></div>
+            <div class="contact-actions"><button class="primary-button copy-button" type="button" id="copy-message"><svg><use href="#icon-scroll"></use></svg> COPIAR MENSAGEM</button><a class="discord-button" href="https://discord.com/" target="_blank" rel="noopener noreferrer">ABRIR DISCORD <svg><use href="#icon-arrow"></use></svg></a></div>
+            <p class="form-status" id="form-status" aria-live="polite">A mensagem não é enviada por esta página. Cole-a no Discord e envie quando quiser.</p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><span>✦ &nbsp; THE ADVENTURE IS YOURS TO BEGIN</span><button data-nav="character">RETURN TO CHARACTER SELECT ↑</button><span>ALVES · PLAYER ARCHIVE</span></footer>
+  </body>
+</html>
