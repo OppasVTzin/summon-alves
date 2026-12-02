@@ -1,5 +1,7 @@
+import { playerConfig } from "./character.config.js";
+
 (function () {
-  const config = window.ALVES_CONFIG;
+  const config = playerConfig;
   const views = Array.from(document.querySelectorAll("[data-view]"));
   const navButtons = Array.from(document.querySelectorAll("[data-nav]"));
   const primaryNav = Array.from(document.querySelectorAll(".main-nav [data-nav]"));
@@ -48,7 +50,11 @@
   });
 
   document.querySelectorAll("[data-config]").forEach((element) => {
-    const value = element.dataset.config === "class" ? config.className : config[element.dataset.config];
+    const value = element.dataset.config === "class"
+      ? config.className
+      : element.dataset.config === "discord"
+        ? config.discord.username
+        : config[element.dataset.config];
     if (value) element.textContent = value;
   });
 
@@ -138,6 +144,39 @@
   const messageField = document.getElementById("message-input");
   const preview = document.getElementById("message-preview");
   const formStatus = document.getElementById("form-status");
+  const discordLinks = [
+    document.getElementById("discord-header-link"),
+    document.getElementById("discord-contact-link")
+  ];
+
+  async function copyToClipboard(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  discordLinks.forEach((link) => {
+    link.href = config.discord.url;
+    link.addEventListener("click", async () => {
+      showView("contact");
+      const copied = await copyToClipboard(config.discord.username);
+      formStatus.textContent = copied
+        ? `Username ${config.discord.username} copiado. A mensagem preparada continua disponível nesta página.`
+        : `Discord aberto. Username: ${config.discord.username} — copie-o pelo botão nesta página; sua mensagem preparada continua disponível.`;
+      formStatus.classList.toggle("is-success", copied);
+    });
+  });
+
+  document.getElementById("copy-username").addEventListener("click", async () => {
+    const copied = await copyToClipboard(config.discord.username);
+    formStatus.textContent = copied
+      ? `Username ${config.discord.username} copiado.`
+      : `Não foi possível copiar automaticamente. Selecione o username ${config.discord.username} acima e copie manualmente.`;
+    formStatus.classList.toggle("is-success", copied);
+  });
 
   function updatePreview() {
     const message = messageField.value.trim();
@@ -149,11 +188,11 @@
   updatePreview();
 
   document.getElementById("copy-message").addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(preview.textContent);
-      formStatus.textContent = "Mensagem copiada. Abra o Discord, encontre licaao_51067 e envie quando quiser.";
+    const copied = await copyToClipboard(preview.textContent);
+    if (copied) {
+      formStatus.textContent = `Mensagem copiada. Abra o Discord, encontre ${config.discord.username} e envie quando quiser.`;
       formStatus.classList.add("is-success");
-    } catch (error) {
+    } else {
       formStatus.textContent = "Não foi possível copiar automaticamente. Selecione e copie o texto do preview manualmente.";
       formStatus.classList.remove("is-success");
     }

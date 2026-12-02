@@ -1,7 +1,10 @@
-window.ALVES_CONFIG = {
-  name: "ALVES",
+export const playerConfig = {
+  name: "Alves",
   className: "Gamer / Adventurer",
-  discordUsername: "licaao_51067",
+  discord: {
+    username: "licaao_51067",
+    url: "https://discord.com/app"
+  },
   status: [
     { label: "Experiência", value: "Gaming" },
     { label: "Classe", value: "Adventurer" },

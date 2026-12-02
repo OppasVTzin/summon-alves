@@ -89,7 +89,7 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 .nav-link:hover, .nav-link.is-active, .summon-link:hover { color: #e4e1d8; }
 .nav-link.is-active::after { position: absolute; right: 0; bottom: -1px; left: 0; height: 1px; background: #c6c2b8; content: ""; }
 .nav-link.is-active > span { color: #c6c2b8; }
-.summon-link { padding: 10px 0 10px 17px; border-left: 1px solid var(--line); color: #c2bfb6; white-space: nowrap; }
+.summon-link { padding: 10px 0 10px 17px; border-left: 1px solid var(--line); color: #c2bfb6; text-decoration: none; white-space: nowrap; }
 .status-dot { width: 6px; height: 6px; border: 1px solid #bab7ae; border-radius: 50%; box-shadow: 0 0 8px #aaa79e55; }
 
 main { position: relative; z-index: 1; }
@@ -146,7 +146,7 @@ main { position: relative; z-index: 1; }
 .ornament-rule::after { position: absolute; top: -3px; left: 50%; width: 7px; height: 7px; border: 1px solid #716e67; background: var(--ink); content: ""; transform: rotate(45deg); }
 .character-name-row { display: flex; align-items: center; gap: 15px; padding: 17px 0 19px; }
 .name-initial { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid #4d4b46; color: #c0bdb4; font: 23px var(--serif); }
-.character-name-row h2 { margin: 0 0 5px; font: 500 20px var(--serif); letter-spacing: .18em; }
+.character-name-row h2 { margin: 0 0 5px; font: 500 20px var(--serif); letter-spacing: .18em; text-transform: uppercase; }
 .character-name-row p { margin: 0; color: #888680; font-size: 11px; letter-spacing: .07em; }
 .level-mark { margin-left: auto; color: #65635e; text-align: right; font: 8px/1.6 var(--mono); letter-spacing: .13em; }
 .level-mark b { color: #c7c3ba; font-size: 14px; font-weight: 400; }
@@ -205,7 +205,7 @@ main { position: relative; z-index: 1; }
 .status-seal { display: grid; width: 100px; height: 100px; place-items: center; border: 1px solid #77746b; color: #c4c0b5; transform: rotate(45deg); }
 .status-seal svg { width: 39px; height: 39px; transform: rotate(-45deg); }
 .status-portrait > span { margin-top: 32px; color: #74716b; font: 8px var(--mono); letter-spacing: .14em; }
-.status-portrait strong { margin-top: 8px; font: 23px var(--serif); letter-spacing: .19em; }
+.status-portrait strong { margin-top: 8px; font: 23px var(--serif); letter-spacing: .19em; text-transform: uppercase; }
 .status-portrait small { margin-top: 11px; color: #65635e; font: 8px var(--mono); letter-spacing: .1em; }
 .status-sheet { border-top: 1px solid #393938; }
 .status-row { display: grid; grid-template-columns: 35px 1fr minmax(120px, 1.15fr) 18px; min-height: 61px; align-items: center; gap: 12px; border-bottom: 1px solid #303031; }
@@ -263,6 +263,9 @@ main { position: relative; z-index: 1; }
 .contact-seal > strong { color: #e0ddd4; font: 500 20px var(--serif); letter-spacing: .17em; }
 .seal-divider { width: 100%; margin: 18px 0; border-bottom: 1px solid #343435; color: #9e9b91; font-size: 8px; line-height: 0; text-align: center; }
 .discord-handle { color: #d0ccc2; font: 12px var(--mono); }
+.discord-id { display: flex; align-items: center; justify-content: center; gap: 9px; }
+.username-copy { padding: 5px 7px; border: 1px solid #45443f; color: #aaa79e; background: transparent; cursor: pointer; font: 7px var(--mono); letter-spacing: .08em; transition: border-color .2s, color .2s, background .2s; }
+.username-copy:hover { border-color: #9a978e; color: #e0ddd4; background: #222223; }
 .contact-seal > small { margin-top: 7px; color: #77756e; font: 8px var(--mono); letter-spacing: .11em; }
 .message-form { display: grid; gap: 10px; }
 .message-form label { display: flex; align-items: center; gap: 11px; margin-top: 3px; color: #aaa79e; font: 9px var(--mono); letter-spacing: .1em; }
@@ -369,7 +372,9 @@ main { position: relative; z-index: 1; }
   .contact-seal > p { margin: 0; font-size: 7px; }
   .contact-seal > strong { font-size: 17px; }
   .seal-divider { width: 100%; margin: 4px 0; }
+  .discord-id { justify-content: flex-start; gap: 7px; }
   .discord-handle { font-size: 11px; }
+  .username-copy { padding: 4px 5px; font-size: 6px; }
   .contact-seal > small { margin-top: 0; font-size: 7px; }
   .message-form { gap: 9px; }
   .message-form select { font-size: 10px; }

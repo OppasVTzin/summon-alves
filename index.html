@@ -7,8 +7,7 @@
     <meta name="description" content="Entre no arquivo de Alves: um aventureiro à procura de uma boa partida.">
     <title>Alves — Character Archive</title>
     <link rel="stylesheet" href="styles.css">
-    <script src="character.config.js" defer></script>
-    <script src="app.js" defer></script>
+    <script type="module" src="app.js"></script>
   </head>
   <body>
     <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -32,7 +31,7 @@
         <button class="nav-link" data-nav="inventory"><span>03</span> Inventário</button>
         <button class="nav-link" data-nav="quests"><span>04</span> Missões</button>
       </nav>
-      <button class="summon-link" data-nav="contact"><span class="status-dot"></span> Convocar jogador</button>
+      <a class="summon-link" id="discord-header-link" href="#" target="_blank" rel="noopener noreferrer"><span class="status-dot"></span> Convocar jogador</a>
     </header>
 
     <main>
@@ -126,7 +125,7 @@
       <section class="view content-view" id="contact" data-view="contact" aria-labelledby="contact-title" hidden>
         <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> SUMMON PLAYER <span class="eyebrow-index">COMMS / 01</span></div><h1 id="contact-title">Send a <em>Signal</em></h1><p class="section-intro">Prepare sua mensagem aqui. O envio acontece somente dentro do Discord.</p></div><span class="heading-sigil"><svg><use href="#icon-sword"></use></svg></span></div>
         <div class="contact-layout">
-          <div class="contact-seal"><div class="seal-ring"><span>A</span><i>✦</i></div><p>PLAYER · 001</p><strong data-config="name">ALVES</strong><div class="seal-divider">✦</div><span class="discord-handle" data-config="discord">licaao_51067</span><small>DISCORD HANDLE</small></div>
+          <div class="contact-seal"><div class="seal-ring"><span>A</span><i>✦</i></div><p>PLAYER · 001</p><strong data-config="name">Alves</strong><div class="seal-divider">✦</div><div class="discord-id"><span class="discord-handle" data-config="discord">licaao_51067</span><button type="button" class="username-copy" id="copy-username" aria-label="Copiar username do Discord">COPIAR</button></div><small>DISCORD HANDLE</small></div>
           <form class="message-form" id="message-form">
             <label for="contact-reason">01 <span>Motivo do contato</span></label>
             <select id="contact-reason" name="reason">
@@ -139,7 +138,7 @@
             <label for="message-input">02 <span>Sua mensagem</span></label>
             <textarea id="message-input" name="message" rows="4" placeholder="Escreva aqui o que gostaria de dizer..." maxlength="1000"></textarea>
             <div class="message-preview"><div class="preview-label">PREVIEW · MENSAGEM PREPARADA</div><p id="message-preview"></p></div>
-            <div class="contact-actions"><button class="primary-button copy-button" type="button" id="copy-message"><svg><use href="#icon-scroll"></use></svg> COPIAR MENSAGEM</button><a class="discord-button" href="https://discord.com/" target="_blank" rel="noopener noreferrer">ABRIR DISCORD <svg><use href="#icon-arrow"></use></svg></a></div>
+            <div class="contact-actions"><button class="primary-button copy-button" type="button" id="copy-message"><svg><use href="#icon-scroll"></use></svg> COPIAR MENSAGEM</button><a class="discord-button" id="discord-contact-link" href="#" target="_blank" rel="noopener noreferrer">ABRIR DISCORD <svg><use href="#icon-arrow"></use></svg></a></div>
             <p class="form-status" id="form-status" aria-live="polite">A mensagem não é enviada por esta página. Cole-a no Discord e envie quando quiser.</p>
           </form>
         </div>
